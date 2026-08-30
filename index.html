@@ -172,7 +172,40 @@ UPI 2:<br>
 </div>
 
 <div class="card">
+<input type="text" id="utr" placeholder="Enter 12-digit UTR Number">
+<button onclick="verifyUTR()">Verify Payment</button>
 
+<p id="result"></p>
+
+<script>
+async function verifyUTR() {
+  const utr = document.getElementById("utr").value;
+
+  if (!utr) {
+    document.getElementById("result").innerText = "Please enter UTR number";
+    return;
+  }
+
+  document.getElementById("result").innerText = "Verifying...";
+
+  // Backend API ko request
+  const response = await fetch("YOUR_BACKEND_API_URL", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ utr: utr })
+  });
+
+  const data = await response.json();
+
+  if (data.success) {
+    document.getElementById("result").innerText = "Payment Verified ✅";
+  } else {
+    document.getElementById("result").innerText = "Payment Not Found ❌";
+  }
+}
+    </script>
 <h2>After Payment</h2>
 
 <p>Send Payment Screenshot or UTR Number on Telegram</p>
